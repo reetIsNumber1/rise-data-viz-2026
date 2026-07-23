@@ -1,0 +1,29 @@
+---
+title: "Hello, R!"
+format: html
+---
+
+Welcome! This is your very first notebook. If a chart appears when you run the
+code below, your environment is working and you are ready to go. You do not need
+to understand every line yet — that is what today is for. For now, just press
+the green play button and watch what happens.
+
+```{r}
+#| warning: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point() +
+  labs(
+    title = "Penguin flipper length vs. body mass",
+    x = "Flipper length (mm)",
+    y = "Body mass (g)",
+    color = "Species"
+  )
+```
+
+Curious to make it your own? Try changing one thing — for example, swap
+`flipper_length_mm` for `bill_length_mm` and run it again. Experimenting is the
+best way to learn. Ask an instructor if you get stuck.

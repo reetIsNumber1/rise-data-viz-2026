@@ -1,0 +1,11 @@
+sample,group,gene_A,gene_B,gene_C,gene_D
+s01,control,102,88,41,59
+s02,control,98,91,44,62
+s03,control,105,86,39,58
+s04,control,100,93,43,61
+s05,control,97,89,40,60
+s06,treated,101,90,87,108
+s07,treated,99,92,91,112
+s08,treated,104,87,85,105
+s09,treated,98,94,90,110
+s10,treated,103,88,88,107

@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.quarto/
+**/.DS_Store
+*_files/
+*.html
+/data/*
+!/data/.gitkeep
+!/data/qpcr_plate_wide.csv

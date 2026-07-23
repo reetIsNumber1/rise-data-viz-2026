@@ -1,0 +1,174 @@
+---
+title: "Intro to Data Visualization — Worksheet"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+The tasks are numbered `exercise.task` — so **2.3** means "Exercise 2, task 3."
+Wherever you see `___`, replace it with your own code, then run the chunk.
+
+# Exercise 1 — The elements of a plot
+
+## 1.1 — Read a plot (no code)
+
+Look at the two plots below (also on the slides). For each, answer in plain words:
+
+1. What is the **mark** (what do you actually see)?
+2. Which **column** controls which **property** of the mark (x? y? colour?)?
+3. How many **rows** of the table made **one** mark?
+
+```{r}
+#| echo: false
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point()
+```
+
+```{r}
+#| echo: false
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot()
+```
+
+*Your answers (type here):*
+
+## 1.2 — Build a scatter
+
+Flipper length (x) vs. body mass (y), with `geom_point()`.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = ___, y = ___)) +
+  geom_point()
+```
+
+## 1.3 — Colour by a column
+
+Add `color = species` **inside** `aes()`.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = ___)) +
+  geom_point()
+```
+
+## 1.4 — Mapping vs. setting
+
+Make ALL dots one fixed colour. Put `color = "navy"` **outside** `aes()`, inside
+`geom_point()`. What changed compared with 1.3?
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(color = ___)
+```
+
+## 1.5 — Change the geom
+
+A boxplot of body mass by species, filled by species, with labels.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = ___, y = ___, fill = species)) +
+  geom_boxplot() +
+  labs(x = "Species", y = "Body mass (g)", fill = "Species")
+```
+
+## 1.6 — Filter with the pipe
+
+`|>` means "take this data, then…". Keep only one species, then plot it.
+
+```{r}
+#| eval: false
+penguins |>
+  filter(species == "___") |>
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point()
+```
+
+# Exercise 2 — The shape of one variable
+
+## 2.1 — Make a histogram
+
+A **histogram** cuts a numeric column into bins and counts the rows in each.
+Make one for `flipper_length_mm`.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = ___)) +
+  geom_histogram(binwidth = 5)
+```
+
+## 2.2 — Change the binwidth
+
+Try `2`, then `20`, and watch the shape change.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = flipper_length_mm)) +
+  geom_histogram(binwidth = ___)
+```
+
+## 2.3 — Compare groups with a boxplot
+
+A boxplot of `body_mass_g` for each `species`.
+
+```{r}
+#| eval: false
+ggplot(penguins, aes(x = ___, y = ___)) +
+  geom_boxplot()
+```
+
+# Exercise 3 — Tidy data: reshape, then plot
+
+## 3.1 — Read the wide data
+
+Real data often comes off a machine in **wide** format — one row per sample, a
+separate column per measurement. Read the plate file and look at it.
+
+```{r}
+# here::here finds the file from the project's top folder
+plate <- read_csv(here::here("data/qpcr_plate_wide.csv"))
+plate
+```
+
+What does one **row** represent? How many measurements are packed into each row?
+
+## 3.2 — Reshape to long
+
+`ggplot` wants **tidy** data: one row per observation. Use `pivot_longer()` to
+stack the four gene columns into a `gene` column and a `signal` column.
+
+```{r}
+#| eval: false
+plate_long <- plate |>
+  pivot_longer(gene_A:gene_D, names_to = "___", values_to = "___")
+plate_long
+```
+
+## 3.3 — Plot it
+
+A boxplot of `signal` by `gene`, filled by `group`. Which genes change between
+`control` and `treated`?
+
+```{r}
+#| eval: false
+ggplot(plate_long, aes(x = ___, y = ___, fill = group)) +
+  geom_boxplot()
+```
+
+# Reach (optional)
+
+Make one polished figure: pick any two numeric penguin columns, colour by
+`species`, label the axes and legend, and split into panels by island with
+`facet_wrap(~ island)`.
+
+```{r}
+# your polished figure
+```

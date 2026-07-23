@@ -1,0 +1,20 @@
+{
+  "name": "Intro to Data Visualization in R — RISE 2026",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r",
+        "quarto.quarto"
+      ],
+      "settings": {
+        "git.enableSmartCommit": true,
+        "git.postCommitCommand": "push",
+        "git.confirmSync": false
+      }
+    }
+  }
+}
